@@ -1,0 +1,163 @@
+{
+  "dataset": "MovieLens-1M (GroupLens)",
+  "audit": {
+    "ratings": 1000209,
+    "users": 6040,
+    "items": 3706,
+    "positive_threshold": 4,
+    "positive_ratings": 575281,
+    "users_with_test": 6038,
+    "users_dropped_no_positive": 2,
+    "train_interactions": 569243,
+    "density": 0.025430526120163114
+  },
+  "k": 10,
+  "protocol": "leave-one-out, last positive as test, full 3706-item ranking, train items masked",
+  "tuning": {
+    "ease": {
+      "grid": [
+        {
+          "lam": 50.0,
+          "hr@10": 0.10452211363259897,
+          "ndcg@10": 0.05178749632484369,
+          "mrr@10": 0.03595532575572331,
+          "mean_rank": 619.1850256750041,
+          "median_rank": 159.0
+        },
+        {
+          "lam": 200.0,
+          "hr@10": 0.1111479211528905,
+          "ndcg@10": 0.054313298228764934,
+          "mrr@10": 0.0372794355443022,
+          "mean_rank": 467.52145105184695,
+          "median_rank": 128.0
+        },
+        {
+          "lam": 800.0,
+          "hr@10": 0.10783501739274474,
+          "ndcg@10": 0.0530275445337192,
+          "mrr@10": 0.03660745508517581,
+          "mean_rank": 349.8895146595991,
+          "median_rank": 117.0
+        }
+      ],
+      "chosen_lambda": 200.0
+    },
+    "item_knn": {
+      "grid": [
+        {
+          "k": 50,
+          "hr@10": 0.06344210700679145,
+          "ndcg@10": 0.03113019683389749,
+          "mrr@10": 0.02138808038261409,
+          "mean_rank": 221.01573629286068,
+          "median_rank": 188.0
+        },
+        {
+          "k": 200,
+          "hr@10": 0.06294517144276959,
+          "ndcg@10": 0.031756956113124374,
+          "mrr@10": 0.022364926866334848,
+          "mean_rank": 343.93208547291704,
+          "median_rank": 244.0
+        }
+      ],
+      "chosen_k": 200
+    }
+  },
+  "models": {
+    "random": {
+      "hr@10": 0.0016561775422325273,
+      "ndcg@10": 0.0009545202622966084,
+      "mrr@10": 0.0007358160223347372,
+      "mean_rank": 1785.560119244783,
+      "median_rank": 1770.5,
+      "score_seconds": 0.3,
+      "fit_seconds": 0.0
+    },
+    "most_popular": {
+      "hr@10": 0.04090758529314342,
+      "ndcg@10": 0.019473685333759008,
+      "mrr@10": 0.013129807515365646,
+      "mean_rank": 617.2192779065916,
+      "median_rank": 371.0,
+      "score_seconds": 0.2,
+      "fit_seconds": 0.0
+    },
+    "item_knn_cosine": {
+      "hr@10": 0.05879430274925472,
+      "ndcg@10": 0.02960163703116177,
+      "mrr@10": 0.02082768129886381,
+      "mean_rank": 365.3680026498841,
+      "median_rank": 266.0,
+      "score_seconds": 1.2,
+      "fit_seconds": 0.9
+    },
+    "pure_svd": {
+      "hr@10": 0.0935740311361378,
+      "ndcg@10": 0.04700997659891627,
+      "mrr@10": 0.03304862852726384,
+      "mean_rank": 509.1743954951971,
+      "median_rank": 154.0,
+      "score_seconds": 0.3,
+      "fit_seconds": 0.6
+    },
+    "ease": {
+      "hr@10": 0.10682345147399801,
+      "ndcg@10": 0.05253458608939119,
+      "mrr@10": 0.03639542158919436,
+      "mean_rank": 508.184001324942,
+      "median_rank": 142.0,
+      "score_seconds": 0.9,
+      "fit_seconds": 4.7
+    }
+  },
+  "cold_start": {
+    "model": "ease",
+    "buckets": [
+      {
+        "bucket": "<5 train interactions",
+        "n_users": 34,
+        "hr@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "mean_rank": 1808.764705882353,
+        "median_rank": 1756.5
+      },
+      {
+        "bucket": "5-19",
+        "n_users": 179,
+        "hr@10": 0.0,
+        "ndcg@10": 0.0,
+        "mrr@10": 0.0,
+        "mean_rank": 1264.731843575419,
+        "median_rank": 1072.0
+      },
+      {
+        "bucket": "20-99",
+        "n_users": 842,
+        "hr@10": 0.0035629453681710215,
+        "ndcg@10": 0.0010824976080393218,
+        "mrr@10": 0.0004071937563624024,
+        "mean_rank": 888.8693586698337,
+        "median_rank": 565.5
+      },
+      {
+        "bucket": "100+",
+        "n_users": 4983,
+        "hr@10": 0.1288380493678507,
+        "ndcg@10": 0.06347428613722153,
+        "mrr@10": 0.04403224933026258,
+        "mean_rank": 407.8069436082681,
+        "median_rank": 98.0
+      }
+    ]
+  },
+  "popularity_bias": {
+    "model": "ease",
+    "share_of_top10_from_top1pct_popular_items": 0.5140775091089764,
+    "distinct_items_recommended": 855,
+    "catalogue_size": 3706,
+    "share_of_catalogue_recommended": 0.23070696168375607
+  }
+}
